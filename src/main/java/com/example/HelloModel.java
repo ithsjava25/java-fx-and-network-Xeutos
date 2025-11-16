@@ -24,6 +24,7 @@ public class HelloModel {
     private final ObjectMapper mapper = new ObjectMapper();
 
     private final ObservableList<NtfyMessage> messages = FXCollections.observableArrayList();
+    private String messageText;
 
 
     public HelloModel(){
@@ -32,8 +33,8 @@ public class HelloModel {
         receiveMessage();
     }
 
-    public String getTextPrompt(){
-        return null;
+    public void setMessageText(String messageText) {
+        this.messageText = messageText;
     }
 
     public ObservableList<NtfyMessage> getMessages() {
@@ -42,7 +43,7 @@ public class HelloModel {
 
     public void sendMessage(){
         HttpRequest httpRequest = HttpRequest.newBuilder()
-                .POST(HttpRequest.BodyPublishers.ofString("String"))
+                .POST(HttpRequest.BodyPublishers.ofString("Hello world"))
                 .uri(URI.create(hostName + "/elias"))
                 .build();
         try {
