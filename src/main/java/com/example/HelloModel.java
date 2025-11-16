@@ -1,13 +1,17 @@
 package com.example;
 
 import io.github.cdimascio.dotenv.Dotenv;
+import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Objects;
 
 /**
@@ -15,36 +19,51 @@ import java.util.Objects;
  */
 public class HelloModel {
 
-    public final String hostName;
+    private final String hostName;
+    private final HttpClient http = HttpClient.newHttpClient();
+    //private final ArrayList<NtfyMessage> messages = new ArrayList<>();
+    private final ObjectMapper mapper = new ObjectMapper();
+
+    private final ObservableList<NtfyMessage> messages = FXCollections.observableArrayList();
+
 
     public HelloModel(){
         Dotenv dotenv = Dotenv.load();
         hostName = Objects.requireNonNull(dotenv.get("HOST_NAME"));
+        receiveMessage();
+    }
+
+    public ObservableList<NtfyMessage> getMessages() {
+        return messages;
     }
 
     public void sendMessage(){
-        HttpClient client = HttpClient.newHttpClient();
-
         HttpRequest httpRequest = HttpRequest.newBuilder()
                 .POST(HttpRequest.BodyPublishers.ofString("Hello world"))
                 .uri(URI.create(hostName + "/elias"))
                 .build();
         try {
-            String respone = String.valueOf(client.send(httpRequest, HttpResponse.BodyHandlers.ofString()));
+            var response = http.send(httpRequest, HttpResponse.BodyHandlers.ofString());
         } catch (IOException e) {
             System.out.println("Error sending message");
         } catch (InterruptedException e) {
-            System.out.println();
+            System.out.println("Interrupted sending message");
         }
 
     }
-//    public void send(String baseUrl, NtfyMessages messages) {
-//        HttpRequest request = HttpRequest.newBuilder()
-//                .uri(URI.create(ensureNoTrailingSlash(baseUrl)))
-//                .header("Content-Type", application/json)
-//                .POST(HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8))
-//                .build();
-//    }
 
-    
+    public void receiveMessage(){
+        HttpRequest httpRequest = HttpRequest.newBuilder()
+                .GET()
+                .uri(URI.create(hostName + "/elias/json?since=10m"))
+                .build();
+
+        http.sendAsync(httpRequest, HttpResponse.BodyHandlers.ofLines())
+                .thenAccept(response -> response.body()
+                        .map(s -> mapper.readValue(s, NtfyMessage.class) )
+                        .filter(message -> message.event().equals("message"))
+                        .peek(System.out::println)
+                        .forEach(s -> Platform.runLater(()-> messages.add(s))));
+    }
+
 }
