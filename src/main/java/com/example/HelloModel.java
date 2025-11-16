@@ -21,7 +21,6 @@ public class HelloModel {
 
     private final String hostName;
     private final HttpClient http = HttpClient.newHttpClient();
-    //private final ArrayList<NtfyMessage> messages = new ArrayList<>();
     private final ObjectMapper mapper = new ObjectMapper();
 
     private final ObservableList<NtfyMessage> messages = FXCollections.observableArrayList();
@@ -33,13 +32,17 @@ public class HelloModel {
         receiveMessage();
     }
 
+    public String getTextPrompt(){
+        return null;
+    }
+
     public ObservableList<NtfyMessage> getMessages() {
         return messages;
     }
 
     public void sendMessage(){
         HttpRequest httpRequest = HttpRequest.newBuilder()
-                .POST(HttpRequest.BodyPublishers.ofString("Hello world"))
+                .POST(HttpRequest.BodyPublishers.ofString("String"))
                 .uri(URI.create(hostName + "/elias"))
                 .build();
         try {

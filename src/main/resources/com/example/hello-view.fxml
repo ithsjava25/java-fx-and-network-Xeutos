@@ -6,7 +6,7 @@
 <VBox alignment="CENTER" xmlns:fx="http://javafx.com/javafx" fx:controller="com.example.HelloController">
     <ListView fx:id="messageView" />
     <HBox alignment="BOTTOM_CENTER">
-        <TextField/>
+        <TextField fx:id="messageText" promptText="${model.getTextPromt}"/>
         <Button alignment="CENTER_RIGHT" text="Send" onAction="#sendMessage"/>
     </HBox>
 </VBox>
