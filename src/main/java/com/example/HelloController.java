@@ -11,12 +11,9 @@ import javafx.scene.control.TextField;
  */
 public class HelloController {
 
-    private final HelloModel model = new HelloModel();
+    private final HelloModel model = new HelloModel(new NftyConnectionImpl());
     public ListView<NtfyMessage> messageView;
     public TextField messageText;
-
-    @FXML
-    private Button button;
 
     @FXML
     private void initialize() {

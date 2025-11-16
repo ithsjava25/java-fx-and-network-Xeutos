@@ -6,6 +6,6 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 public record NtfyMessage(String id, Long time, String event, String topic, String message) {
     @Override
     public String toString() {
-        return topic + ": " + message;
+        return "Topic/" + topic + "/ " + message;
     }
 }
