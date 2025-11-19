@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.control.Label?>
 
-<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.HelloController">
-    <children>
-        <Label fx:id="messageLabel" text="Hello, JavaFX!" />
-    </children>
-</StackPane>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" xmlns:fx="http://javafx.com/javafx" fx:controller="com.example.HelloController">
+    <ListView fx:id="messageView" />
+    <HBox alignment="BOTTOM_CENTER">
+        <TextField fx:id="messageText" promptText=""/>
+        <Button alignment="CENTER_RIGHT" text="Send" onAction="#sendMessage"/>
+    </HBox>
+</VBox>
